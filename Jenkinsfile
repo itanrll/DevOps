@@ -1,0 +1,15 @@
+node { 
+    checkout scm 
+    // deploy env dev 
+    stage("Build"){ 
+        docker.image('shippingdocker/php-composer:8.1').inside('-u root') { 
+            sh 'rm composer.lock' 
+            sh 'composer install' 
+        } 
+    } 
+    stage("Testing"){
+        docker.image(úbuntu).inside('-u root'){
+            sh 'echo "Ini adalah test"'
+        }
+    }
+} 
