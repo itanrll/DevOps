@@ -8,7 +8,7 @@ node {
         } 
     } 
     stage("Testing"){
-        docker.image(úbuntu).inside('-u root'){
+        docker.image('ubuntu').inside('-u root'){
             sh 'echo "Ini adalah test"'
         }
     }
